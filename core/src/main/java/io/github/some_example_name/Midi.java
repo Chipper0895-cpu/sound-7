@@ -15,8 +15,10 @@ public class Midi implements Runnable {
     Boolean keyPress;
     Sounds sound = new Sounds(440);
     Thread thread = new Thread(sound);
+    boolean MidiBool;
 
     public Midi() throws LineUnavailableException {
+        MidiBool=false;
     }
 
 
@@ -25,6 +27,7 @@ public class Midi implements Runnable {
         MidiDevice.Info[] devices = MidiSystem.getMidiDeviceInfo();
         MidiDevice.Info transmiter;
         MidiEvent midiE;
+
         try {
             for (MidiDevice.Info info : devices) {
                 MidiDevice device = MidiSystem.getMidiDevice(info);
@@ -51,51 +54,42 @@ public class Midi implements Runnable {
                 }
                 device.close();
             }
-            if (sel != null) {
-                Synthesizer synthesizer = MidiSystem.getSynthesizer();
-                sel.open();
-                synthesizer.open();
-                Transmitter transmitter = sel.getTransmitter();
-                if(!sound.alive){
-                    thread.start();
-                }
-                transmitter.setReceiver(new Receiver() {
-                    @Override
-                    public void send(MidiMessage message, long timeStamp) {
-                        ShortMessage shortMessage = (ShortMessage) message;
-                        int command = shortMessage.getCommand();
-                        int note = shortMessage.getData1();
-                        int velocity = shortMessage.getData2();
+                    if (sel != null) {
+                        Synthesizer synthesizer = MidiSystem.getSynthesizer();
+                        sel.open();
+                        synthesizer.open();
+                        Transmitter transmitter = sel.getTransmitter();
+                        if (!sound.alive) {
+                            thread.start();
+                        }
+                        transmitter.setReceiver(new Receiver() {
+                            @Override
+                            public void send(MidiMessage message, long timeStamp) {
+                                ShortMessage shortMessage = (ShortMessage) message;
+                                int command = shortMessage.getCommand();
+                                int note = shortMessage.getData1();
+                                int velocity = shortMessage.getData2();
 
-                        if (command == ShortMessage.NOTE_ON && velocity > 0) {
-                            pressedKey = note;
-                            sound.setFq(27.5 * Math.pow(2, (note - 21) / 12.0));
-                            sound.setAmp(velocity / 128f);
-                        } else if (command == ShortMessage.NOTE_OFF || (command == ShortMessage.NOTE_ON && velocity == 0)) {
-                            if (note == pressedKey) {
-                                sound.setAmp(0f);
+                                if (command == ShortMessage.NOTE_ON && velocity > 0) {
+                                    pressedKey = note;
+                                    sound.setFq(27.5 * Math.pow(2, (note - 21) / 12.0));
+                                        sound.setAmp(Math.pow(2,(velocity / 128f)));
+
+                                } else if (command == ShortMessage.NOTE_OFF || (command == ShortMessage.NOTE_ON && velocity == 0)) {
+                                    if (note == pressedKey) {
+                                        sound.setAmp(0f);
+                                    }
+                                }
                             }
+
+                            @Override
+                            public void close() {
+                            }
+                        });
+                        while(MidiBool){
+
                         }
                     }
-
-                    @Override
-                    public void close() {
-                    }
-                });
-                do {
-                    try {
-                        Thread.sleep(100);
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
-                    }
-                }while (!Gdx.input.isKeyPressed(Input.Keys.ENTER));
-                synthesizer.close();
-                sel.close();
-                //midiE = new MidiEvent();
-                //MidiChannel channel = new Midi();
-                //MidiMessage mg = midiE.getMessage()
-
-            }
         } catch (MidiUnavailableException e) {
             System.err.println("MIDI Error: Device is currently busy or unavailable.");
 
@@ -109,4 +103,11 @@ public class Midi implements Runnable {
 
     }
 
+    public boolean isMidiBool() {
+        return MidiBool;
+    }
+
+    public void setMidiBool(boolean midiBool) {
+        MidiBool = midiBool;
+    }
 }

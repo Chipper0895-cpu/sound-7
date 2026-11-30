@@ -5,13 +5,9 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.ScreenUtils;
-import io.github.some_example_name.UI.PButton;
 import io.github.some_example_name.UI.RTable;
 
-import javax.sound.midi.MidiUnavailableException;
 import javax.sound.sampled.LineUnavailableException;
-import java.util.concurrent.Executors;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends ApplicationAdapter {
@@ -28,7 +24,7 @@ public class Main extends ApplicationAdapter {
 
     @Override
     public void create() {
-        rTable = new RTable();
+        rTable=new RTable();
         try {
             sound = new Sounds(440);
         } catch (LineUnavailableException e) {
@@ -41,31 +37,24 @@ public class Main extends ApplicationAdapter {
         }
         Mthread = new Thread(midi);
         Sthread1 = new Thread(sound);
+        midi.setMidiBool(false);
+        Mthread = new Thread(midi);
+        Mthread.start();
     }
 
     @Override
     public void render() {
         rTable.Draw();
-        if(rTable.IsButtonPressed()&&!Sthread1.isAlive()){
-            Sthread1.start();
-        } else if (rTable.IsButtonPressed()) {
-            sound.setAmp(0.5f);
-            sound.setWave("sine");
-            sound.play();
-        }else{
-            sound.stop();
-            sound.drain();
-        }
         if(Gdx.input.isKeyJustPressed(Input.Keys.U)){
             sound.stop();
             sound.drain();
             sound.close();
         }
-        //if (((rTable.IsBtoggled()||rTable.IsWtoggled()))&&!Mthread.isAlive()){
-        //    System.out.println("Loop started");
-        //    Mthread = new Thread(midi);
-        //    Mthread.start();
-        //}
+        if (Gdx.input.isKeyPressed(Input.Keys.F)&& !midi.isMidiBool()){
+            System.out.println("looping");
+            midi.setMidiBool(true);
+        }
+
         if (Mthread.isAlive()&& Gdx.input.isKeyPressed(Input.Keys.ENTER)){
             Mthread.interrupt();
         }

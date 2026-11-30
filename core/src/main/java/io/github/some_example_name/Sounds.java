@@ -59,6 +59,7 @@ public class Sounds implements Runnable{
             } else if (currentAmp > targetAmp) {
                 currentAmp = Math.max(targetAmp, currentAmp - AmpStep);
             }
+            wave="saw";
             switch (wave) {
 
                 case ("saw"):
