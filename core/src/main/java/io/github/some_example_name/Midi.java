@@ -73,7 +73,7 @@ public class Midi implements Runnable {
                                 if (command == ShortMessage.NOTE_ON && velocity > 0) {
                                     pressedKey = note;
                                     sound.setFq(27.5 * Math.pow(2, (note - 21) / 12.0));
-                                        sound.setAmp(Math.pow(2,(velocity / 128f)));
+                                    sound.setAmp(Math.pow((velocity / 128f),2));
 
                                 } else if (command == ShortMessage.NOTE_OFF || (command == ShortMessage.NOTE_ON && velocity == 0)) {
                                     if (note == pressedKey) {
