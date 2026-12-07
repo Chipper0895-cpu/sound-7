@@ -24,7 +24,6 @@ public class Main extends ApplicationAdapter {
 
     @Override
     public void create() {
-        rTable=new RTable();
         try {
             sound = new Sounds(440);
         } catch (LineUnavailableException e) {
@@ -35,11 +34,19 @@ public class Main extends ApplicationAdapter {
         } catch (LineUnavailableException e) {
             throw new RuntimeException(e);
         }
-        Mthread = new Thread(midi);
+//        Mthread = new Thread(midi);
         Sthread1 = new Thread(sound);
         midi.setMidiBool(false);
         Mthread = new Thread(midi);
         Mthread.start();
+        try {
+            sound.open();
+        } catch (LineUnavailableException e) {
+            throw new RuntimeException(e);
+        }
+        Sthread1.start();
+        sound.play();
+        rTable=new RTable(Sthread1);
     }
 
     @Override
@@ -54,6 +61,7 @@ public class Main extends ApplicationAdapter {
             System.out.println("looping");
             midi.setMidiBool(true);
         }
+
 
         if (Mthread.isAlive()&& Gdx.input.isKeyPressed(Input.Keys.ENTER)){
             Mthread.interrupt();

@@ -4,7 +4,11 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import io.github.some_example_name.Sounds;
+
+import javax.sound.sampled.LineUnavailableException;
 
 public class RTable {
     private Table root;
@@ -16,10 +20,13 @@ public class RTable {
     private WhitePushButton whitePushButton;
     private Table table;
 
-    public RTable() {
+
+    public RTable(Thread thread) {
         //skins white - Cskin black - Sskin
         Sskin = new Skin(Gdx.files.internal("skins/ShadeUI/uiskin.json"));
         Cskin = new Skin(Gdx.files.internal("skins/ChillUI/clean-crispy-ui.json"));
+
+
         //stage and table setup
         stage = new Stage(new ScreenViewport());
         Gdx.input.setInputProcessor(stage);
@@ -27,18 +34,18 @@ public class RTable {
         root.setFillParent(true);
         stage.addActor(root);
         table= new Table();
-        root.setDebug(true,true);
-        root.add(table).growX().row();
-        table.setDebug(true,true);
+        button = (whitePushButton = new WhitePushButton(Cskin,100)).create();
+        root.add(button).fillX().growX();
+        root.row();
+        root.add(table).grow();
+        root.setDebug(true, true);
+        table.setDebug(true, true);
 
         //buttons
         for (int i=0; i<22;i++) {
             button = (whitePushButton = new WhitePushButton(Cskin,i)).create();
-            table.add(button).fillX().growX();
+            table.add(button).growX();
         }
-
-        button = (whitePushButton = new WhitePushButton(Cskin,23)).create();
-        root.add(button).expandX().growX();
     }
 
     public void Draw() {
@@ -47,6 +54,7 @@ public class RTable {
         stage.act();
         stage.draw();
     }
+
 
 
 }

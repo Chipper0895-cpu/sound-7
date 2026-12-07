@@ -47,6 +47,7 @@ public class Sounds implements Runnable{
             throw new RuntimeException(e);
         }
         while (Thread.currentThread().isAlive()) {
+            System.out.println("ALIVE");
             if(!open&&audio){
                 try {
                     open();
@@ -59,9 +60,8 @@ public class Sounds implements Runnable{
             } else if (currentAmp > targetAmp) {
                 currentAmp = Math.max(targetAmp, currentAmp - AmpStep);
             }
-            wave="saw";
+            wave="sine";
             switch (wave) {
-
                 case ("saw"):
                     try {
                         while (audio) {

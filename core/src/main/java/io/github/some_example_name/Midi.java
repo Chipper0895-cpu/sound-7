@@ -16,6 +16,7 @@ public class Midi implements Runnable {
     Sounds sound = new Sounds(440);
     Thread thread = new Thread(sound);
     boolean MidiBool;
+    volatile boolean pressure;
 
     public Midi() throws LineUnavailableException {
         MidiBool=false;
