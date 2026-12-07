@@ -4,11 +4,13 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
+import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import io.github.some_example_name.Sounds;
 
 import javax.sound.sampled.LineUnavailableException;
+import java.awt.*;
 
 public class RTable {
     private Table root;
@@ -18,7 +20,12 @@ public class RTable {
     private Button button;
     private TextButton textButton;
     private WhitePushButton whitePushButton;
-    private Table table;
+    private WhiteTextPushButton whiteTextPushButton;
+    private String[] Icanthearthenotes = {"C","D","E","F","G","A","B",};
+    private String[] Icanthearthesharps = {"C#","D#"," ","F#","G#","A#"," ",};
+    private Table Toptable;
+    private Table Middletable;
+    private Table Bottomtable;
 
 
     public RTable(Thread thread) {
@@ -27,25 +34,39 @@ public class RTable {
         Cskin = new Skin(Gdx.files.internal("skins/ChillUI/clean-crispy-ui.json"));
 
 
-        //stage and table setup
+        //stage and root table setup
         stage = new Stage(new ScreenViewport());
         Gdx.input.setInputProcessor(stage);
         root = new Table();
         root.setFillParent(true);
         stage.addActor(root);
-        table= new Table();
-        button = (whitePushButton = new WhitePushButton(Cskin,100)).create();
-        root.add(button).fillX().growX();
-        root.row();
-        root.add(table).grow();
-        root.setDebug(true, true);
-        table.setDebug(true, true);
+
+        Toptable = new Table();
+        Middletable = new Table();
+        Bottomtable= new Table();
+        root.add(Toptable).height(270).growX().row();
+        root.add(Middletable).height(540).growX().row();
+        root.add(Bottomtable).height(270).growX().row();
+
+
+
+        //debug view
+//        root.setDebug(true, true);
+//        Toptable.setDebug(true, true);
+//        Middletable.setDebug(true, true);
+//        Bottomtable.setDebug(true, true);
 
         //buttons
         for (int i=0; i<22;i++) {
-            button = (whitePushButton = new WhitePushButton(Cskin,i)).create();
-            table.add(button).growX();
+            textButton = (whiteTextPushButton = new WhiteTextPushButton(Cskin,i,(Icanthearthenotes[i%7]))).create();
+            textButton.getLabel().setFontScale(2);
+            textButton.getLabel().setAlignment(Align.bottom);
+            Bottomtable.add(textButton).grow();
+
         }
+
+
+
     }
 
     public void Draw() {

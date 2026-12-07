@@ -84,6 +84,7 @@ public class Sounds implements Runnable{
                         throw new RuntimeException(e);
                     }
                 case ("sine"):
+                    System.out.println("playing");
                         try {
                             while (audio) {
                                 angle1 += 2 * Math.PI * fq / SampleR;

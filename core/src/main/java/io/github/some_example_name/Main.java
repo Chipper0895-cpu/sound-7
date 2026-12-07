@@ -39,23 +39,19 @@ public class Main extends ApplicationAdapter {
         midi.setMidiBool(false);
         Mthread = new Thread(midi);
         Mthread.start();
-        try {
-            sound.open();
-        } catch (LineUnavailableException e) {
-            throw new RuntimeException(e);
-        }
-        Sthread1.start();
         sound.play();
+        Sthread1.start();
         rTable=new RTable(Sthread1);
     }
 
     @Override
     public void render() {
         rTable.Draw();
-        if(Gdx.input.isKeyJustPressed(Input.Keys.U)){
-            sound.stop();
-            sound.drain();
-            sound.close();
+        if(Gdx.input.isKeyPressed(Input.Keys.H)){
+            sound.play();
+            sound.setAmp(.5f);
+        }else{
+            sound.setAmp(0);
         }
         if (Gdx.input.isKeyPressed(Input.Keys.F)&& !midi.isMidiBool()){
             System.out.println("looping");
@@ -79,5 +75,10 @@ public class Main extends ApplicationAdapter {
 
     @Override
     public void dispose() {
+        sound.stop();
+        sound.drain();
+        sound.close();
+        Sthread1.interrupt();
+        Mthread.interrupt();
     }
 }
