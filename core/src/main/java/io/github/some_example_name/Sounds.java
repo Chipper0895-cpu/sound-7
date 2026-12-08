@@ -33,13 +33,14 @@ public class Sounds implements Runnable{
         fq=Fq;
         index=0;
         angle1=0;
-        wave="sine";
+        wave="square";
 
 
     }
 
     @Override
     public void run() {
+        System.out.println(wave);
         alive = true;
         audio = true;
         try {
@@ -60,16 +61,15 @@ public class Sounds implements Runnable{
             } else if (currentAmp > targetAmp) {
                 currentAmp = Math.max(targetAmp, currentAmp - AmpStep);
             }
-            switch (wave) {
-                case ("saw"):
-                    try {
-                        while (audio) {
+            while (audio) {
+                switch (wave) {
+                    case ("saw"):
+                        try {
                             angle1 += 2 * Math.PI * fq / SampleR;
                             sum = 0;
 
                             for (int i = 1; i < 300; i++) {
                                 sum += ((Math.pow(-1f, i)) / i) * Math.sin(i * angle1);
-
                             }
                             value = (short) (((2 * targetAmp) / Math.PI) * sum * Short.MAX_VALUE);
                             buffer[index++] = (byte) (value & 0xFF);
@@ -78,30 +78,28 @@ public class Sounds implements Runnable{
                                 sdl.write(buffer, 0, buffer.length);
                                 index = 0;
                             }
-                        }
-                    } catch (Exception e) {
-                        throw new RuntimeException(e);
-                    }
-                    break;
-                case ("sine"):
-                        try {
-                            while (audio) {
-                                angle1 += 2 * Math.PI * fq / SampleR;
-                                value = (short) (targetAmp * Math.sin(angle1) * Short.MAX_VALUE);
-                                buffer[index++] = (byte) (value & 0xFF);
-                                buffer[index++] = (byte) ((value >> 8) & 0xFF);
-                                if (index == buffer.length) {
-                                    sdl.write(buffer, 0, buffer.length);
-                                    index = 0;
-                                }
-                            }
+
                         } catch (Exception e) {
                             throw new RuntimeException(e);
                         }
                         break;
-                case ("square"):
-                    try {
-                        while (audio) {
+                    case ("sine"):
+                        try {
+                            angle1 += 2 * Math.PI * fq / SampleR;
+                            value = (short) (targetAmp * Math.sin(angle1) * Short.MAX_VALUE);
+                            buffer[index++] = (byte) (value & 0xFF);
+                            buffer[index++] = (byte) ((value >> 8) & 0xFF);
+                            if (index == buffer.length) {
+                                sdl.write(buffer, 0, buffer.length);
+                                index = 0;
+                            }
+
+                        } catch (Exception e) {
+                            throw new RuntimeException(e);
+                        }
+                        break;
+                    case ("square"):
+                        try {
                             angle1 += 2 * Math.PI * fq / SampleR;
                             value = (short) ((targetAmp * Math.signum(Math.sin(angle1)) * Short.MAX_VALUE));
                             buffer[index++] = (byte) (value & 0xFF);
@@ -109,17 +107,16 @@ public class Sounds implements Runnable{
                             if (index == buffer.length) {
                                 sdl.write(buffer, 0, buffer.length);
                                 index = 0;
+
                             }
+                        } catch (Exception e) {
+                            throw new RuntimeException(e);
                         }
-                    } catch (Exception e) {
-                        throw new RuntimeException(e);
-                }
-                    break;
-                case ("triangle"):
-                    try {
-                        while (audio) {
-                            angle1 +=  fq  / SampleR;
-                            value = (short) (targetAmp * (Math.abs(2*(angle1-Math.floor(angle1+1/2f)))-1/2f) * Short.MAX_VALUE);
+                        break;
+                    case ("triangle"):
+                        try {
+                            angle1 += fq / SampleR;
+                            value = (short) (targetAmp * (Math.abs(2 * (angle1 - Math.floor(angle1 + 1 / 2f))) - 1 / 2f) * Short.MAX_VALUE*2);
                             buffer[index++] = (byte) (value & 0xFF);
                             buffer[index++] = (byte) ((value >> 8) & 0xFF);
 
@@ -127,11 +124,11 @@ public class Sounds implements Runnable{
                                 sdl.write(buffer, 0, buffer.length);
                                 index = 0;
                             }
+                        } catch (Exception e) {
+                            throw new RuntimeException(e);
                         }
-                    } catch (Exception e) {
-                        throw new RuntimeException(e);
-                    }
-                    break;
+                        break;
+                }
             }
         }
     }
