@@ -33,6 +33,7 @@ public class Sounds implements Runnable{
         fq=Fq;
         index=0;
         angle1=0;
+        wave="sine";
 
 
     }
@@ -59,7 +60,6 @@ public class Sounds implements Runnable{
             } else if (currentAmp > targetAmp) {
                 currentAmp = Math.max(targetAmp, currentAmp - AmpStep);
             }
-            wave="sine";
             switch (wave) {
                 case ("saw"):
                     try {
@@ -82,6 +82,7 @@ public class Sounds implements Runnable{
                     } catch (Exception e) {
                         throw new RuntimeException(e);
                     }
+                    break;
                 case ("sine"):
                         try {
                             while (audio) {
@@ -97,6 +98,7 @@ public class Sounds implements Runnable{
                         } catch (Exception e) {
                             throw new RuntimeException(e);
                         }
+                        break;
                 case ("square"):
                     try {
                         while (audio) {
@@ -112,6 +114,7 @@ public class Sounds implements Runnable{
                     } catch (Exception e) {
                         throw new RuntimeException(e);
                 }
+                    break;
                 case ("triangle"):
                     try {
                         while (audio) {
@@ -128,6 +131,7 @@ public class Sounds implements Runnable{
                     } catch (Exception e) {
                         throw new RuntimeException(e);
                     }
+                    break;
             }
         }
     }

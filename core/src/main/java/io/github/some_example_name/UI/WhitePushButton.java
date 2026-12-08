@@ -34,13 +34,11 @@ public class WhitePushButton{
         actor.addListener(new InputListener() {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button){
-                System.out.println("held "+ num);
                 return true;
             }
 
             @Override
             public void touchUp(InputEvent event, float x, float y, int pointer, int button){
-                System.out.println("not held " + num);
             }
         });
     }

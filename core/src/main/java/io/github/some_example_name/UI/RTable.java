@@ -11,9 +11,6 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import io.github.some_example_name.Sounds;
 
-import javax.sound.sampled.LineUnavailableException;
-import java.awt.*;
-
 public class RTable {
     private Table root;
     private Stage stage;
@@ -22,11 +19,13 @@ public class RTable {
     private Button button;
     private TextButton textButton;
     private WhitePushButton whitePushButton;
-    private WhiteTextPushButton whiteTextPushButton;
-    private BlackTextPushButton blackTextPushButton;
+    private WaveSelector waveSelector;
+    private WhitePianoNote whitePianoNote;
+    private BlackPianoNote blackPianoNote;
     private String[] Icanthearthenotes = {"C","D","E","F","G","A","B",};
     private String[] Icanthearthesharps = {"C#","D#","F#","G#","A#"};
-    private Table Toptable;
+    private Table IToptable;
+    private Table BToptable;
     private Table Middletable;
     private Table Bottomtable;
     private Group blackkeys;
@@ -55,14 +54,16 @@ public class RTable {
         root.setFillParent(true);
         stage.addActor(root);
 
-        Toptable = new Table();
+        BToptable = new Table();
+        IToptable = new Table();
         Middletable = new Table();
         Bottomtable = new Table();
         stack = new Stack();
         blackkeys = new Group();
         stack.add(Bottomtable);
         stack.add(blackkeys);
-        root.add(Toptable).height(270).growX().row();
+        root.add(BToptable).height(15).growX().row();
+        root.add(IToptable).height(255).growX().row();
         root.add(Middletable).height(540).growX().row();
         root.add(stack).height(270).growX().row();
 
@@ -71,6 +72,32 @@ public class RTable {
 //        Toptable.setDebug(true, true);
 //        Middletable.setDebug(true, true);
 //        Bottomtable.setDebug(true, true);
+
+
+        for(int i=0; i<4; i++){
+            switch (i){
+                case 0:
+                    textButton = (waveSelector =new WaveSelector(Sskin,"sine","sine",sounds)).create();
+                    waveSelector.onChange(textButton);
+                    BToptable.add(textButton).grow();
+                    break;
+                case 1:
+                    textButton = (waveSelector =new WaveSelector(Sskin,"square","square",sounds)).create();
+                    waveSelector.onChange(textButton);
+                    BToptable.add(textButton).grow();
+                    break;
+                case 2:
+                    textButton = (waveSelector =new WaveSelector(Sskin,"triangle","triangle",sounds)).create();
+                    waveSelector.onChange(textButton);
+                    BToptable.add(textButton).grow();
+                    break;
+                case 3:
+                    textButton = (waveSelector =new WaveSelector(Sskin,"saw","saw",sounds)).create();
+                    waveSelector.onChange(textButton);
+                    BToptable.add(textButton).grow();
+                    break;
+            }
+        }
 
         // white buttons
         width = stage.getViewport().getWorldWidth() / 22f;
@@ -82,19 +109,19 @@ public class RTable {
         for (int i = 0; i < 22; i++) {
             // White buttons
             whiteNoteIndex = (i / 7) * 12 + whiteSemitones[i % 7];
-            textButton = (whiteTextPushButton = new WhiteTextPushButton(Cskin, (whiteNoteIndex+(12*octave)), (Icanthearthenotes[i % 7]), sounds)).create();
+            textButton = (whitePianoNote = new WhitePianoNote(Cskin, (whiteNoteIndex+(12*octave)), (Icanthearthenotes[i % 7]), sounds)).create();
             textButton.getLabel().setFontScale(2);
             textButton.getLabel().setAlignment(Align.bottom);
-            whiteTextPushButton.onChange(textButton);
+            whitePianoNote.onChange(textButton);
             Bottomtable.add(textButton).grow();
 
             // Black buttons
             if (i < pos.length) {
                 blackNoteIndex = (i / 5) * 12 + blackSemitones[i % 5];
-                textButton = (blackTextPushButton = new BlackTextPushButton(Sskin, (blackNoteIndex+(12*octave)), (Icanthearthesharps[i % 5]), sounds)).create();
+                textButton = (blackPianoNote = new BlackPianoNote(Sskin, (blackNoteIndex+(12*octave)), (Icanthearthesharps[i % 5]), sounds)).create();
                 textButton.getLabel().setFontScale(2);
                 textButton.getLabel().setAlignment(Align.bottom);
-                blackTextPushButton.onChange(textButton);
+                blackPianoNote.onChange(textButton);
                 float x = (pos[i] * width) - ((width * 0.6f) / 2f);
                 textButton.setBounds(x, 90, width * 0.6f, 180);
 

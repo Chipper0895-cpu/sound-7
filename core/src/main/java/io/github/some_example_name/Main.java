@@ -51,8 +51,6 @@ public class Main extends ApplicationAdapter {
             System.out.println("looping");
             midi.setMidiBool(true);
         }
-
-
         if (Mthread.isAlive()&& Gdx.input.isKeyPressed(Input.Keys.ENTER)){
             Mthread.interrupt();
         }
