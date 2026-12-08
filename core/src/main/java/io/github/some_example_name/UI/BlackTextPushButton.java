@@ -17,34 +17,35 @@ public class BlackTextPushButton{
     private Sounds sounds;
     private boolean pressed = false;
     private String string;
-    public BlackTextPushButton(Skin Wskin, int num, String text) {
+    private TextButton button;
+
+    public BlackTextPushButton(Skin Wskin, int num, String text,Sounds sounds) {
         skin = Wskin;
         this.num = num;
         string = text;
+        this.sounds=sounds;
     }
     public TextButton create(){
-        try{
-            sounds = new Sounds(440);
-            sounds.setAmp(.5f);
-        } catch (LineUnavailableException e) {
-            throw new RuntimeException(e);
-        }
-        TextButton button = new TextButton(string,skin);
-        onChange(button, () -> System.out.println("hi"));
+        button = new TextButton(string,skin);
         return button;
     }
 
-    public void onChange(Actor actor, Runnable runnable){
+
+    public void onChange(Actor actor){
         actor.addListener(new InputListener() {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button){
-                System.out.println("held "+ num);
+                System.out.println("held" + num);
+                sounds.setFq(27.5*Math.pow(2,(num+3)/12f));
+                sounds.play();
+                sounds.setAmp(.5f);
+                System.out.println(sounds.getFq());
                 return true;
             }
 
             @Override
             public void touchUp(InputEvent event, float x, float y, int pointer, int button){
-                System.out.println("not held " + num);
+                sounds.setAmp(0f);
             }
         });
     }

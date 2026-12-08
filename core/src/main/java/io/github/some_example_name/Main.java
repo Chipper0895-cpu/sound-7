@@ -41,18 +41,12 @@ public class Main extends ApplicationAdapter {
         Mthread.start();
         sound.play();
         Sthread1.start();
-        rTable=new RTable(Sthread1);
+        rTable=new RTable(Sthread1,sound);
     }
 
     @Override
     public void render() {
         rTable.Draw();
-        if(Gdx.input.isKeyPressed(Input.Keys.H)){
-            sound.play();
-            sound.setAmp(.5f);
-        }else{
-            sound.setAmp(0);
-        }
         if (Gdx.input.isKeyPressed(Input.Keys.F)&& !midi.isMidiBool()){
             System.out.println("looping");
             midi.setMidiBool(true);
