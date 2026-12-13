@@ -2,11 +2,13 @@ package io.github.some_example_name.UI;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import io.github.some_example_name.Sounds;
@@ -73,7 +75,25 @@ public class RTable {
 //        Middletable.setDebug(true, true);
 //        Bottomtable.setDebug(true, true);
 
+        // image order Sine -> Square -> Triangle -> Saw
+//        for(int i=0; i<4; i++) {
+//            switch (i) {
+//                case (0):
+//                    IToptable.add(new Image(new Texture(Gdx.files.internal("Images/Sine.png")))).width(480).height(255).grow();
+//                    break;
+//                case (1):
+//                    IToptable.add(new Image(new Texture(Gdx.files.internal("Images/Square.png")))).width(480).height(255).grow();
+//                    break;
+//                case (2):
+//                    IToptable.add(new Image(new Texture(Gdx.files.internal("Images/Triangle.png")))).width(480).height(255).grow();
+//                    break;
+//                case (3):
+//                    IToptable.add(new Image(new Texture(Gdx.files.internal("Images/Saw.png")))).width(480).height(255).grow();
+//                    break;
+//            }
+//        }
 
+        //switcher
         for(int i=0; i<4; i++){
             switch (i){
                 case 0:
